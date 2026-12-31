@@ -73,11 +73,11 @@ export default function BetaSection() {
           />
 
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 bg-accent/20 text-accent-light text-xs font-medium tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 border border-accent/20">
+            <span className="inline-flex items-center gap-2 bg-accent/20 text-cream text-xs font-medium tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 border border-accent/20">
               ✦ Now Available
             </span>
 
-            <h2 className="font-playfair text-3xl sm:text-4xl lg:text-5xl text-cream mb-4">
+            <h2 className="font-sans font-extrabold text-balance text-3xl sm:text-4xl lg:text-5xl text-cream mb-4">
               Your closet<br />is waiting.
             </h2>
             <p className="text-sand font-light text-base sm:text-lg mb-10 max-w-lg mx-auto leading-relaxed">
@@ -93,7 +93,7 @@ export default function BetaSection() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-7 py-3.5 bg-cream text-ink text-sm font-semibold rounded-xl hover:bg-white transition-colors duration-200 whitespace-nowrap font-dm shadow-lg shadow-black/20 mb-10"
+              className="inline-flex items-center gap-3 px-7 py-3.5 bg-cream text-ink text-sm font-semibold rounded-xl hover:bg-white transition-colors duration-200 whitespace-nowrap font-sans shadow-lg shadow-black/20 mb-10"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
@@ -102,10 +102,8 @@ export default function BetaSection() {
             </motion.a>
 
             {/* Community signup form */}
-            <div className="border-t border-white/10 pt-10">
-              <p className="text-sand text-sm font-light mb-6 font-dm">
-                Want updates & early access to new features? Join the community.
-              </p>
+            <details className="text-sand">
+              <summary className="cursor-pointer text-sm mb-6">Get updates and early access</summary>
 
               <AnimatePresence mode="wait">
                 {submitted ? (
@@ -136,7 +134,7 @@ export default function BetaSection() {
                       placeholder="Your name (optional)"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full sm:w-48 px-5 py-3.5 rounded-xl bg-white/[0.12] border border-white/30 text-cream placeholder:text-cream/50 text-sm focus:outline-none focus:border-accent focus:bg-white/[0.18] focus:ring-2 focus:ring-accent/30 transition-all font-dm"
+                      className="w-full sm:w-48 px-5 py-3.5 rounded-xl bg-white/[0.12] border border-white/30 text-cream placeholder:text-cream/50 text-sm focus:outline-none focus:border-accent focus:bg-white/[0.18] focus:ring-2 focus:ring-accent/30 transition-all font-sans"
                     />
                     <input
                       type="email"
@@ -144,14 +142,14 @@ export default function BetaSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full sm:flex-1 px-5 py-3.5 rounded-xl bg-white/[0.12] border border-white/30 text-cream placeholder:text-cream/50 text-sm focus:outline-none focus:border-accent focus:bg-white/[0.18] focus:ring-2 focus:ring-accent/30 transition-all font-dm"
+                      className="w-full sm:flex-1 px-5 py-3.5 rounded-xl bg-white/[0.12] border border-white/30 text-cream placeholder:text-cream/50 text-sm focus:outline-none focus:border-accent focus:bg-white/[0.18] focus:ring-2 focus:ring-accent/30 transition-all font-sans"
                     />
                     <motion.button
                       type="submit"
                       disabled={loading}
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
-                      className="w-full sm:w-auto px-7 py-3.5 bg-cream text-ink text-sm font-semibold rounded-xl hover:bg-white transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap font-dm shadow-lg shadow-black/20"
+                      className="w-full sm:w-auto px-7 py-3.5 bg-cream text-ink text-sm font-semibold rounded-xl hover:bg-white transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap font-sans shadow-lg shadow-black/20"
                     >
                       {loading ? "Joining…" : "Join Community →"}
                     </motion.button>
@@ -160,9 +158,9 @@ export default function BetaSection() {
               </AnimatePresence>
 
               {error && (
-                <p className="mt-4 text-red-400 text-sm font-dm">{error}</p>
+                <p className="mt-4 text-red-400 text-sm font-sans">{error}</p>
               )}
-            </div>
+            </details>
           </div>
 
           {showFallback && (

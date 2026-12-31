@@ -26,12 +26,13 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
             }`}
           >
             <button
+              aria-expanded={isOpen}
               onClick={() => toggle(i)}
               className={`w-full flex items-center justify-between gap-4 px-6 py-5 text-left transition-colors duration-200 ${
                 isOpen ? "bg-cream" : "bg-warm-white hover:bg-cream/60"
               }`}
             >
-              <span className="text-sm font-medium text-ink font-dm">
+              <span className="text-sm font-medium text-ink font-sans">
                 {item.question}
               </span>
               <span
@@ -47,11 +48,12 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
 
             {/* Animated answer */}
             <div
+              aria-hidden={!isOpen}
               className={`overflow-hidden transition-all duration-300 ease-in-out ${
                 isOpen ? "max-h-64" : "max-h-0"
               }`}
             >
-              <p className="px-6 pb-5 pt-1 text-sm text-stone leading-relaxed font-light font-dm">
+              <p className="px-6 pb-5 pt-1 text-sm text-stone leading-relaxed font-light font-sans">
                 {item.answer}
               </p>
             </div>

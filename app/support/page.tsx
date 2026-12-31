@@ -4,38 +4,12 @@ import PolicyLayout from "@/components/PolicyLayout";
 import FaqAccordion from "@/components/FaqAccordion";
 import Image from "next/image";
 
+import { faqItems } from "@/lib/faq";
+
 const sidebarLinks = [
   { href: "#contact", label: "Contact Us" },
   { href: "#categories", label: "Browse Topics" },
   { href: "#faq", label: "FAQs" },
-];
-
-const faqItems = [
-  {
-    question: "What is TheLookbook?",
-    answer:
-      "The Lookbook is a virtual closet app that lets you upload your clothes, organize your wardrobe, and create outfits all in one place.",
-  },
-  {
-    question: "Can I use The Lookbook offline?",
-    answer:
-      "Yes. Your wardrobe data is stored locally on your device, so you can view and create outfits without an internet connection. Some features like syncing require internet access.",
-  },
-  {
-    question: "How do I add clothes to my closet?",
-    answer:
-      "You can add items by taking a photo in the app or importing images from your camera roll. Once added, you can organize them with categories, colors, and tags.",
-  },
-  {
-    question: "How do I create and save outfits?",
-    answer:
-      "Select items from your closet and combine them to create an outfit. You can save outfits to view later or reuse when planning what to wear.",
-  },
-  {
-    question: "Is Lookbook free to use?",
-    answer:
-      "The Lookbook is completely free and all features are available at no cost.",
-  },
 ];
 
 const categories = [
@@ -61,7 +35,7 @@ export default function SupportPage() {
       sidebarLinks={sidebarLinks}
     >
       {/* Intro */}
-      <p className="text-stone font-light leading-relaxed mb-10 font-dm text-base">
+      <p className="text-stone font-light leading-relaxed mb-10 font-sans text-base">
         Having an issue or need a hand? Our team is always ready to assist.
         Reach out and we'll get back to you as soon as possible.
       </p>
@@ -80,24 +54,24 @@ export default function SupportPage() {
               <Image src="/mail.svg" alt="" width={40} height={40} className="invert brightness-0" />
             </div>
             
-            <h3 className="font-playfair text-2xl text-cream mb-3">
+            <h3 className="font-sans font-extrabold text-balance text-2xl text-cream mb-3">
               Email Us Directly
             </h3>
             
-            <p className="text-sand text-sm leading-relaxed mb-6 font-light font-dm max-w-sm mx-auto">
+            <p className="text-sand text-sm leading-relaxed mb-6 font-light font-sans max-w-sm mx-auto">
               For bugs, account issues, billing questions, or anything else —
               just drop us a message and we'll take care of it.
             </p>
             
             <a
               href="mailto:trythelookbook@gmail.com"
-              className="inline-flex items-center gap-2 bg-cream text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-white transition-colors font-dm"
+              className="inline-flex items-center gap-2 bg-cream text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-white transition-colors font-sans"
             >
               <Image src="/mail.svg" alt="" width={16} height={16} className="brightness-0" />
               trythelookbook@gmail.com
             </a>
             
-            <div className="flex flex-col sm:flex-row gap-6 justify-center mt-8 text-sand text-xs font-dm opacity-80">
+            <div className="flex flex-col sm:flex-row gap-6 justify-center mt-8 text-sand text-xs font-sans opacity-80">
               <span className="flex items-center gap-2">
                 <Image src="/clock.svg" alt="" width={12} height={12} className="brightness-0" />
                 Avg. response: under 24 hours
@@ -115,9 +89,9 @@ export default function SupportPage() {
       <section id="categories" className="mb-12">
         <div className="flex items-center gap-3 mb-3">
           <span className="w-5 h-px bg-accent" />
-          <span className="text-xs tracking-widest uppercase text-accent font-medium font-dm">Browse Topics</span>
+          <span className="text-xs tracking-widest uppercase text-accent font-medium font-sans">Browse Topics</span>
         </div>
-        <h2 className="font-playfair text-2xl text-ink mb-6">What Can We Help With?</h2>
+        <h2 className="font-sans font-extrabold text-balance text-2xl text-ink mb-6">What Can We Help With?</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {categories.map((cat) => (
             <div
@@ -133,8 +107,8 @@ export default function SupportPage() {
                   className="brightness-0 group-hover:scale-110 transition-transform" 
                 />
               </div>
-              <h3 className="text-xs font-medium text-ink mb-1 font-dm">{cat.title}</h3>
-              <p className="text-xs text-stone font-light font-dm leading-snug">{cat.desc}</p>
+              <h3 className="text-xs font-medium text-ink mb-1 font-sans">{cat.title}</h3>
+              <p className="text-xs text-stone font-light font-sans leading-snug">{cat.desc}</p>
             </div>
           ))}
         </div>
@@ -144,9 +118,9 @@ export default function SupportPage() {
       <section id="faq">
         <div className="flex items-center gap-3 mb-3">
           <span className="w-5 h-px bg-accent" />
-          <span className="text-xs tracking-widest uppercase text-accent font-medium font-dm">Frequently Asked</span>
+          <span className="text-xs tracking-widest uppercase text-accent font-medium font-sans">Frequently Asked</span>
         </div>
-        <h2 className="font-playfair text-2xl text-ink mb-6">Common Questions</h2>
+        <h2 className="font-sans font-extrabold text-balance text-2xl text-ink mb-6">Common Questions</h2>
         <FaqAccordion items={faqItems} />
       </section>
     </PolicyLayout>

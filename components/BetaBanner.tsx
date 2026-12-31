@@ -10,14 +10,14 @@ export default function BetaBanner() {
         <span className="px-3 py-0.5 text-xs font-semibold bg-cream text-ink rounded-full tracking-wide">
           BETA
         </span>
-        <span className="font-medium font-dm">
+        <span className="font-medium font-sans">
           We&apos;re in beta — get early access to Lookbook
         </span>
         <a
           href="https://testflight.apple.com/join/eGXwRXrS"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline hover:text-sand transition-colors font-dm"
+          className="underline hover:text-sand transition-colors font-sans"
         >
           Join now →
         </a>

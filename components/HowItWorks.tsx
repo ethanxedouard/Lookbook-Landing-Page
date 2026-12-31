@@ -1,83 +1,50 @@
-import Image from "next/image";
-import FadeInSection from "./FadeInSection";
+"use client";
 
-const steps = [
-  {
-    num: "1",
-    title: "Upload",
-    description:
-      "Add your clothes in seconds by snapping a photo or importing images from your camera roll.",
-    active: true,
-    img: "/screens/item-upload.png",
-    alt: "Quick upload screen: snap a photo of a piece to add it",
-  },
-  {
-    num: "2",
-    title: "Organize",
-    description:
-      "Keep your wardrobe structured by sorting items with categories, colors, seasons, and custom tags.",
-    img: "/screens/closet-mockup.png",
-    alt: "Closet screen with search and filters",
-  },
-  {
-    num: "3",
-    title: "Style",
-    description:
-      "Create outfits by combining pieces from your closet, then save your favorite looks for later.",
-    img: "/screens/outfit.png",
-    alt: "Outfit builder with a complete outfit",
-  },
+import { useState } from "react";
+import Image from "next/image";
+import DownloadButton from "./DownloadButton";
+
+const pieces = [
+  { label: "Top", options: [["blackhoodie", "Black hoodie"], ["blackshirt", "Black tee"], ["doomtee", "Graphic tee"]] },
+  { label: "Bottom", options: [["bluejeans", "Blue jeans"], ["bluewashjeans", "Washed jeans"], ["blacksweats", "Black sweats"]] },
 ];
 
 export default function HowItWorks() {
+  const [selected, setSelected] = useState([0, 0]);
   return (
-    <section
-      id="how-it-works"
-      className="bg-cream px-6 sm:px-10 lg:px-16 py-20 sm:py-28"
-    >
-      <div className="max-w-7xl mx-auto">
-        <FadeInSection>
-          <div className="flex items-center gap-3 mb-3">
-            <span className="w-6 h-px bg-accent" />
-            <span className="text-xs tracking-[0.12em] uppercase text-accent font-medium font-dm">
-              Simple Process
-            </span>
-          </div>
-          <h2 className="font-playfair text-3xl sm:text-4xl lg:text-5xl text-ink mb-4 max-w-2xl">
-            Three Steps to Your Dream Wardrobe
-          </h2>
-          <p className="text-stone font-light leading-relaxed max-w-xl">
-            Getting started takes minutes, not hours. No complicated setup —
-            just effortless style management from day one.
-          </p>
-        </FadeInSection>
-
-        <div className="mt-14 grid md:grid-cols-3 gap-8 relative">
-          {/* Connector line (desktop only) */}
-          <div className="hidden md:block absolute top-7 left-[20%] right-[20%] h-px bg-sand z-0" />
-
-          {steps.map((step, i) => (
-            <FadeInSection key={step.num} delay={i * 0.12}>
-              <div className="flex flex-col items-center text-center relative z-10">
-                <div
-                  className={`w-14 h-14 rounded-full flex items-center justify-center font-playfair text-xl mb-5 border transition-colors duration-200 ${
-                    step.active
-                      ? "bg-ink text-cream border-ink"
-                      : "bg-warm-white text-ink border-sand"
-                  }`}
-                >
-                  {step.num}
-                </div>
-                <h3 className="text-lg font-medium text-ink mb-2">{step.title}</h3>
-                <p className="text-stone text-sm leading-relaxed font-light max-w-xs">
-                  {step.description}
-                </p>
-                <div className="mt-8 w-full max-w-[210px] overflow-hidden rounded-[28px] border border-sand/60 bg-white shadow-xl shadow-ink/10">
-                  <Image src={step.img} alt={step.alt} width={483} height={1049} sizes="210px" className="w-full h-auto" />
-                </div>
+    <section id="how-it-works" className="bg-cream">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-16 md:py-24 grid md:grid-cols-2 items-center gap-10">
+        <div>
+          <p className="text-xs uppercase tracking-[0.16em] mb-4">Try the outfit builder</p>
+          <h2 className="font-sans font-extrabold text-balance text-4xl lg:text-5xl mb-5">What would you wear?</h2>
+          <p className="text-stone max-w-sm leading-relaxed">Pick a top and a pair of bottoms. In Lookbook, you can do this with your own clothes and save the looks you love.</p>
+          {pieces.map(({label, options}, row) => (
+            <fieldset key={label} className="mt-6">
+              <legend className="mb-2 text-sm font-medium">{label}</legend>
+              <div className="flex gap-3">
+                {options.map(([src, name], i) => (
+                  <button key={src} type="button" aria-pressed={selected[row] === i}
+                    onClick={() => setSelected(current => current.map((v, j) => row === j ? i : v))}
+                    className="bg-warm-white rounded-xl border border-sand/50 aria-pressed:border-ink hover:border-stone p-2">
+                    <Image src={`/clothes/${src}.png`} alt={name} width={64} height={64} className="w-14 h-14 object-contain" />
+                  </button>
+                ))}
               </div>
-            </FadeInSection>
+            </fieldset>
           ))}
+        </div>
+        <div className="text-center">
+          <div className="rounded-3xl bg-warm-white py-7 flex flex-col items-center">
+            {pieces.map(({options}, row) => {
+              const [src, name] = options[selected[row]];
+              return <Image key={src} src={`/clothes/${src}.png`} alt={name} width={240} height={250}
+                className={`object-contain ${row ? "h-40 md:h-56" : "h-32 md:h-40"}`} />;
+            })}
+            <p aria-live="polite" className="text-sm text-stone mt-5">
+              {pieces.map(({options}, i) => options[selected[i]][1]).join(" + ")}
+            </p>
+          </div>
+          <DownloadButton className="inline-block mt-6 rounded-full text-sm px-6 py-3">Build with my clothes →</DownloadButton>
         </div>
       </div>
     </section>

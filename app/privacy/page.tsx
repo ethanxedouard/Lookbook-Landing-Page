@@ -35,7 +35,7 @@ export default function PrivacyPage() {
     >
       {/* Intro callout */}
       <div className="bg-accent-light border-l-4 border-accent rounded-2xl px-6 py-5 mb-10">
-        <p className="text-sm text-charcoal leading-relaxed font-dm font-light">
+        <p className="text-sm text-charcoal leading-relaxed font-sans font-light">
           This privacy policy applies to the <strong>Lookbook - Virtual Closet</strong> app for mobile devices created by <strong>Arvin Edouard</strong> (&quot;Service Provider&quot;) as a Free service. This service is intended for use &quot;AS IS&quot;.
         </p>
       </div>

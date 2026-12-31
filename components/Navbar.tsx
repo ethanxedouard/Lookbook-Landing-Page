@@ -63,7 +63,8 @@ export default function Navbar() {
                 alt="Lookbook"
                 width={120}
                 height={36}
-                className="h-9 w-auto object-contain"
+                unoptimized
+                className="h-12 w-auto object-contain brightness-0"
                 priority
               />
             </Link>
@@ -75,7 +76,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={(e) => handleAnchorClick(e, link.href)}
-                    className="text-sm text-stone hover:text-ink transition-colors duration-200 font-dm"
+                    className="text-sm text-stone hover:text-ink transition-colors duration-200 font-sans"
                   >
                     {link.label}
                   </Link>
@@ -85,7 +86,7 @@ export default function Navbar() {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-3">
-              <DownloadButton className="px-5 py-2 bg-ink text-cream text-sm font-medium rounded-full hover:bg-charcoal transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md font-dm">Download App →</DownloadButton>
+              <DownloadButton className="px-5 py-2 bg-ink text-cream text-sm font-medium rounded-full hover:bg-charcoal transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md font-sans">Download App →</DownloadButton>
             </div>
 
             {/* Mobile hamburger */}
@@ -117,13 +118,13 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleAnchorClick(e, link.href)}
-                className="block px-3 py-3 text-stone hover:text-ink hover:bg-cream rounded-xl transition-colors text-sm font-dm"
+                className="block px-3 py-3 text-stone hover:text-ink hover:bg-cream rounded-xl transition-colors text-sm font-sans"
               >
                 {link.label}
               </Link>
             ))}
             <div className="pt-3">
-              <DownloadButton className="block px-3 py-3 text-center bg-ink text-cream rounded-xl text-sm font-medium hover:bg-charcoal transition-colors font-dm">Download App →</DownloadButton>
+              <DownloadButton className="block px-3 py-3 text-center bg-ink text-cream rounded-xl text-sm font-medium hover:bg-charcoal transition-colors font-sans">Download App →</DownloadButton>
             </div>
           </div>
         </div>

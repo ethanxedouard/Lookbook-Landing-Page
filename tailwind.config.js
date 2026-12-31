@@ -21,7 +21,7 @@ module.exports = {
       },
       fontFamily: {
         playfair: ["var(--font-playfair)", "Georgia", "serif"],
-        dm: ["var(--font-dm)", "DM Sans", "system-ui", "sans-serif"],
+        sans: ["var(--font-manrope)", "Manrope", "system-ui", "sans-serif"],
       },
     },
   },

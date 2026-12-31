@@ -35,7 +35,7 @@ export default function Footer() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-sm text-stone hover:text-ink transition-colors font-dm"
+                className="text-sm text-stone hover:text-ink transition-colors font-sans"
               >
                 {l.label}
               </Link>
@@ -52,13 +52,13 @@ export default function Footer() {
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-stone hover:text-ink transition-colors font-dm"
+                className="text-sm text-stone hover:text-ink transition-colors font-sans"
               >
                 {l.label}
               </a>
             ))}
           </div>
-          <p className="text-xs text-stone font-dm">
+          <p className="text-xs text-stone font-sans">
             © {new Date().getFullYear()} Lookbook · All rights reserved
           </p>
         </div>

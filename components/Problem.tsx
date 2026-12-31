@@ -24,11 +24,11 @@ export default function Problem() {
       <FadeInSection>
         <div className="flex items-center gap-3 mb-3">
           <span className="w-6 h-px bg-accent" />
-          <span className="text-xs tracking-[0.12em] uppercase text-accent font-medium font-dm">
+          <span className="text-xs tracking-[0.12em] uppercase text-accent font-medium font-sans">
             The Problem
           </span>
         </div>
-        <h2 className="font-playfair text-3xl sm:text-4xl lg:text-5xl text-ink mb-10 max-w-2xl">
+        <h2 className="font-sans font-extrabold text-balance text-3xl sm:text-4xl lg:text-5xl text-ink mb-10 max-w-2xl">
           Most of your closet never gets worn.
         </h2>
       </FadeInSection>

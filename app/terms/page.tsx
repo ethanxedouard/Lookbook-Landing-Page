@@ -37,7 +37,7 @@ export default function TermsPage() {
     >
       {/* Intro callout */}
       <div className="bg-accent-light border-l-4 border-accent rounded-2xl px-6 py-5 mb-10">
-        <p className="text-sm text-charcoal leading-relaxed font-dm font-light">
+        <p className="text-sm text-charcoal leading-relaxed font-sans font-light">
           These terms and conditions apply to the <strong>Lookbook - Virtual Closet</strong> app (&quot;Application&quot;) for mobile devices created by <strong>Arvin Edouard</strong> (&quot;Service Provider&quot;) as a Free service. By downloading or utilizing the Application, you automatically agree to these terms.
         </p>
       </div>

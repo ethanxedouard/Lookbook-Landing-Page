@@ -340,7 +340,7 @@ export default function QuizPage() {
                     ✦ Style. Simplified.
                   </span>
                 </div>
-                <h1 className="font-playfair text-4xl sm:text-5xl leading-[1.1] text-ink mb-5 text-center">
+                <h1 className="font-sans font-extrabold text-balance text-4xl sm:text-5xl leading-[1.1] text-ink mb-5 text-center">
                   What's your closet score?
                 </h1>
                 <p className="text-base sm:text-lg text-stone leading-relaxed max-w-md mx-auto mb-9 font-light text-center">
@@ -377,7 +377,7 @@ export default function QuizPage() {
                 const question = QUESTIONS[qIndex];
                 return (
                   <motion.div key={`q-${qIndex}`} variants={fadeUp} initial="initial" animate="animate" exit="exit">
-                    <h2 className="font-playfair text-2xl sm:text-[28px] leading-tight text-ink text-center mb-2">
+                    <h2 className="font-sans font-extrabold text-balance text-2xl sm:text-[28px] leading-tight text-ink text-center mb-2">
                       {question.q}
                     </h2>
                     {question.hint && (

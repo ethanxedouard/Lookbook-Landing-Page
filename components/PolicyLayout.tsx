@@ -46,7 +46,7 @@ const PolicyLayout: FC<PolicyLayoutProps> = ({
             </span>
           )}
           <h1
-            className={`font-playfair text-3xl sm:text-5xl mb-3 ${
+            className={`font-sans font-extrabold text-balance text-3xl sm:text-5xl mb-3 ${
               heroBg === "dark" ? "text-cream" : "text-ink"
             }`}
           >
@@ -54,7 +54,7 @@ const PolicyLayout: FC<PolicyLayoutProps> = ({
           </h1>
           {meta && (
             <p
-              className={`text-sm font-dm ${
+              className={`text-sm font-sans ${
                 heroBg === "dark" ? "text-sand" : "text-stone"
               }`}
             >
@@ -69,7 +69,7 @@ const PolicyLayout: FC<PolicyLayoutProps> = ({
           {sidebarLinks && sidebarLinks.length > 0 && (
             <aside className="hidden lg:block">
               <div className="sticky top-24 bg-cream rounded-2xl p-5 border border-sand/40">
-                <p className="text-xs tracking-widest uppercase text-stone font-medium mb-4 font-dm">
+                <p className="text-xs tracking-widest uppercase text-stone font-medium mb-4 font-sans">
                   Contents
                 </p>
                 <ul className="space-y-1">
@@ -77,7 +77,7 @@ const PolicyLayout: FC<PolicyLayoutProps> = ({
                     <li key={l.href}>
                       <a
                         href={l.href}
-                        className="block text-sm text-stone hover:text-accent hover:bg-accent-light/50 px-3 py-2 rounded-lg transition-colors font-dm"
+                        className="block text-sm text-stone hover:text-accent hover:bg-accent-light/50 px-3 py-2 rounded-lg transition-colors font-sans"
                       >
                         {l.label}
                       </a>
