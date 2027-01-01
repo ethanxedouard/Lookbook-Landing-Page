@@ -51,7 +51,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative flex items-center justify-between h-16">
+          <div className="relative flex items-center justify-between h-20 lg:h-24">
             {/* Logo */}
             <Link
               href="/"
@@ -64,19 +64,19 @@ export default function Navbar() {
                 width={120}
                 height={36}
                 unoptimized
-                className="h-12 w-auto object-contain brightness-0"
+                className="h-16 lg:h-20 w-auto object-contain brightness-0"
                 priority
               />
             </Link>
 
             {/* Desktop nav links — absolutely centered */}
-            <ul className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+            <ul className="hidden md:flex items-center gap-5 lg:gap-9 whitespace-nowrap lg:absolute lg:left-1/2 lg:-translate-x-1/2">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={(e) => handleAnchorClick(e, link.href)}
-                    className="text-sm text-stone hover:text-ink transition-colors duration-200 font-sans"
+                    className="text-base text-stone hover:text-ink transition-colors duration-200 font-sans"
                   >
                     {link.label}
                   </Link>
@@ -86,22 +86,22 @@ export default function Navbar() {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-3">
-              <DownloadButton className="px-5 py-2 bg-ink text-cream text-sm font-medium rounded-full hover:bg-charcoal transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md font-sans">Download App →</DownloadButton>
+              <DownloadButton className="px-5 lg:px-6 py-3 bg-ink text-cream text-base font-medium rounded-full hover:bg-charcoal transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md font-sans">Download App →</DownloadButton>
             </div>
 
             {/* Mobile hamburger */}
             <button
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="md:hidden p-2 rounded-lg text-ink hover:bg-cream/60 transition-colors"
+              className="md:hidden p-3 rounded-lg text-ink hover:bg-cream/60 transition-colors"
             >
-              <span className="block w-5 h-0.5 bg-current mb-1.5 transition-all duration-200" />
+              <span className="block w-6 h-0.5 bg-current mb-1.5 transition-all duration-200" />
               <span
-                className={`block w-5 h-0.5 bg-current mb-1.5 transition-all duration-200 ${
+                className={`block w-6 h-0.5 bg-current mb-1.5 transition-all duration-200 ${
                   menuOpen ? "opacity-0" : ""
                 }`}
               />
-              <span className="block w-5 h-0.5 bg-current transition-all duration-200" />
+              <span className="block w-6 h-0.5 bg-current transition-all duration-200" />
             </button>
           </div>
         </div>
@@ -118,13 +118,13 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleAnchorClick(e, link.href)}
-                className="block px-3 py-3 text-stone hover:text-ink hover:bg-cream rounded-xl transition-colors text-sm font-sans"
+                className="block px-3 py-3 text-stone hover:text-ink hover:bg-cream rounded-xl transition-colors text-base font-sans"
               >
                 {link.label}
               </Link>
             ))}
             <div className="pt-3">
-              <DownloadButton className="block px-3 py-3 text-center bg-ink text-cream rounded-xl text-sm font-medium hover:bg-charcoal transition-colors font-sans">Download App →</DownloadButton>
+              <DownloadButton className="block px-3 py-3 text-center bg-ink text-cream rounded-xl text-base font-medium hover:bg-charcoal transition-colors font-sans">Download App →</DownloadButton>
             </div>
           </div>
         </div>

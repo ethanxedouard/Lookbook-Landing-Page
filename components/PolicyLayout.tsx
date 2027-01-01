@@ -28,7 +28,7 @@ const PolicyLayout: FC<PolicyLayoutProps> = ({
       <main className="min-h-screen">
         {/* Hero */}
         <div
-          className={`pt-24 pb-14 px-6 sm:px-10 text-center ${
+          className={`pt-28 lg:pt-32 pb-14 px-6 sm:px-10 text-center ${
             heroBg === "dark"
               ? "bg-gradient-to-br from-ink to-charcoal"
               : "bg-gradient-to-br from-cream to-blush/60"
@@ -68,7 +68,7 @@ const PolicyLayout: FC<PolicyLayoutProps> = ({
           {/* Sidebar */}
           {sidebarLinks && sidebarLinks.length > 0 && (
             <aside className="hidden lg:block">
-              <div className="sticky top-24 bg-cream rounded-2xl p-5 border border-sand/40">
+              <div className="sticky top-28 bg-cream rounded-2xl p-5 border border-sand/40">
                 <p className="text-xs tracking-widest uppercase text-stone font-medium mb-4 font-sans">
                   Contents
                 </p>

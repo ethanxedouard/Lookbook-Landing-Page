@@ -71,7 +71,7 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-gradient-to-br from-warm-white via-cream to-blush/60">
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(155,142,196,0.1),transparent_55%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 md:h-64 bg-gradient-to-t from-warm-white to-transparent" />
-      <div className="relative max-w-7xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-10 items-center px-6 sm:px-10 lg:px-16 pt-28 pb-10">
+      <div className="relative max-w-7xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-10 items-center px-6 sm:px-10 lg:px-16 pt-32 lg:pt-36 pb-10">
         <div className="text-center md:text-left">
           <p className="flex items-center justify-center md:justify-start flex-wrap gap-x-3 text-xs sm:text-sm mb-6">
             <span><span aria-hidden="true" className="tracking-wider">★★★★★</span> 5.0 on the App Store</span>
