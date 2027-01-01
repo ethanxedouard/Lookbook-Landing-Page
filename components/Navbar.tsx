@@ -7,8 +7,8 @@ import { usePathname } from "next/navigation";
 import DownloadButton from "./DownloadButton";
 
 const navLinks = [
-  { href: "/#features", label: "Features" },
   { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#features", label: "Features" },
   { href: "/#testimonials", label: "Reviews" },
   { href: "/support", label: "Support" },
 ];
